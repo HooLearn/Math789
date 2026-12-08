@@ -1,0 +1,30 @@
+name: bump-cache-version
+# بعد از هر تغییر در فایل‌های اپ، نسخهٔ sw.js را خودکار بالا می‌برد تا گوشی‌ها آپدیت شوند.
+on:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+      - 'AUDIT/**'
+      - 'tools/**'
+      - '.github/**'
+      - '.githooks/**'
+      - 'supabase/**'
+permissions:
+  contents: write
+concurrency:
+  group: bump-cache-version
+  cancel-in-progress: false
+jobs:
+  bump:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: sh tools/ci-bump.sh "${{ github.event.before }}" "${{ github.sha }}" "${{ github.ref_name }}"
