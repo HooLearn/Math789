@@ -1,0 +1,23 @@
+# Files that must NEVER be published on the website
+wrangler.jsonc
+.assetsignore
+.git
+.github
+.gitignore
+.env*
+.dev.vars*
+.wrangler
+node_modules
+.DS_Store
+supabase
+SECURITY-AUDIT.md
+SECURITY.md
+README.md
+LICENSE
+*.orig
+CHANGES-*.md
+README.txt
+AUDIT
+tools
+DEPLOYMENT.md
+CHANGELOG.md
