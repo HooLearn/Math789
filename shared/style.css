@@ -1,0 +1,117 @@
+
+:root{--bg:#0b1224;--card:#152238;--bd:#2a3f5f;--tx:#f1f5f9;--mu:#94a3b8;--pr:#6366f1;--ok:#10b981;--no:#ef4444;--wa:#f59e0b;--gr:linear-gradient(135deg,#6366f1,#a855f7 45%,#ec4899)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.8;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{text-align:center;padding:26px 8px 8px}
+h1{font-size:2rem;font-weight:800;background:var(--gr);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+header p{color:var(--mu)}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+nav button,.btn{font:inherit;font-weight:600;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:9px 16px;cursor:pointer}
+nav button.on,.btn.pri{background:var(--gr);border-color:transparent}
+.btn:focus-visible,nav button:focus-visible,.opt:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.card{background:var(--card);border:1px solid rgba(99,102,241,.25);border-radius:18px;padding:22px;margin-bottom:16px;border-top:3px solid var(--pr)}
+.card h2{font-size:1.25rem;margin-bottom:10px}
+.sec{display:none}.sec.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tp{background:#1b2c47;border:1px solid var(--bd);border-radius:14px;padding:16px;cursor:pointer;text-align:right;font:inherit;color:var(--tx)}
+.tp b{display:block;font-size:1.05rem}.tp span{color:var(--mu);font-size:.88rem}
+#ex{direction:ltr}.m{direction:ltr;unicode-bidi:isolate;font-weight:600;color:#c4b5fd}
+.tip{background:rgba(245,158,11,.12);border-right:4px solid var(--wa);padding:8px 12px;border-radius:8px;margin:10px 0}
+select,input[type=range],input[type=text]{font:inherit;background:#0f1a30;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:6px 10px}
+.opt{display:block;width:100%;text-align:right;font:inherit;color:var(--tx);background:#1b2c47;border:2px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer}
+.opt.right{border-color:var(--ok);background:rgba(16,185,129,.18)}.opt.wrong{border-color:var(--no);background:rgba(239,68,68,.18)}
+.bar{height:10px;background:#0f1a30;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gr)}
+.dice{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:360px;margin:10px auto}
+.dice div{text-align:center;border-radius:8px;padding:2px 0;background:#0f1a30;font-size:.85rem;color:var(--mu)}
+.dice div.h{background:var(--gr);color:#fff;font-weight:800}
+canvas{width:100%;max-width:340px;display:block;margin:10px auto;border-radius:12px;border:1px solid var(--bd)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.big{font-size:2.4rem;font-weight:800;text-align:center}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;font-size:.95em}.fr i{font-style:normal;border-bottom:1.5px solid currentColor;padding:0 4px}
+@media(prefers-reduced-motion:no-preference){.sec.on{animation:f .3s}@keyframes f{from{opacity:0;transform:translateY(8px)}}}
+/* ورود به کلاس و پیام ثبت نتیجه: استایلشان از shared/common.js تزریق می‌شود */
+
+input[type=number]{font:inherit;background:#0f1a30;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:6px 10px}
+
+/* ch2 extras */
+.numline svg{display:block;margin:0 auto}
+.toolrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.toolrow input[type=number],.toolrow input[type=text]{background:var(--card);border:1px solid rgba(99,102,241,.4);color:var(--tx);border-radius:10px;padding:8px 10px;font-family:Vazirmatn;width:120px}
+.wbox{background:rgba(99,102,241,.08);border:1px dashed rgba(99,102,241,.4);border-radius:14px;padding:12px;margin:12px 0}
+kbd.badge{background:#312e81;color:#c7d2fe;border-radius:8px;padding:1px 8px;font-size:.8rem}
+table.cmpr{width:100%;border-collapse:collapse;margin:10px 0}
+table.cmpr th,table.cmpr td{border:1px solid rgba(99,102,241,.3);padding:8px;text-align:center;font-size:.92rem}
+table.cmpr th{background:rgba(99,102,241,.15)}
+
+bdi.m sub{font-size:.72em;line-height:0;vertical-align:sub}
+bdi.m{unicode-bidi:isolate}
+
+/* ===== فصل ۳ هشتم: ابزارهای تعاملی هندسه (shared/g8c3.js) ===== */
+.g8w{background:rgba(99,102,241,.08);border:1px dashed rgba(99,102,241,.45);border-radius:14px;padding:14px;margin:14px 0}
+.g8h{font-weight:800;color:#c4b5fd;margin-bottom:4px}
+.g8s{color:var(--mu);font-size:.92rem;margin:4px 0 8px}
+.g8svg{display:block;width:100%;max-width:420px;margin:6px auto;background:#0f1a30;border-radius:12px}
+.g8wheel{max-width:260px}.g8ext{max-width:340px}.g8sym{max-width:360px}.g8pp{max-width:380px}
+.g8fig{text-align:center}
+.g8row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:8px 0}
+.g8two{align-items:flex-start}.g8two .g8fig{flex:1 1 220px}
+.g8ctls{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.g8ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.g8ctl>span{min-width:190px}
+.g8ctl input[type=range]{flex:1 1 160px;accent-color:#a855f7;padding:0}
+.g8val{color:#fbbf24}
+.g8chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.g8chip,.g8mini{font:inherit;font-size:.9rem;font-weight:600;color:var(--tx);background:#1b2c47;border:2px solid var(--bd);border-radius:12px;padding:5px 12px;cursor:pointer}
+.g8chip.on{background:var(--gr);border-color:transparent}
+.g8mini:disabled,.g8chip:disabled{opacity:.5;cursor:default}
+.g8chip:focus-visible,.g8mini:focus-visible,.g8bd:focus-visible,.g8in:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.g8bd{cursor:pointer}.g8bd:hover circle{stroke-width:3}
+.g8info{margin:8px 0;line-height:2}
+.g8hint{color:var(--mu);font-size:.9rem}
+.g8good{color:#4ade80;margin:4px 0}.g8bad{color:#f87171;margin:4px 0}
+.g8q{font-weight:600;margin:6px 0}
+.g8in{font:inherit;direction:ltr;text-align:center;width:90px;background:#0f1a30;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:6px 8px}
+.g8cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.g8card{background:#0f1a30;border:2px solid var(--bd);border-radius:12px;padding:8px;text-align:center}
+.g8card.good{border-color:#10b981}.g8card.bad{border-color:#ef4444}
+.g8card .g8svg{background:transparent;margin:2px auto;max-width:130px}
+.g8cn{color:var(--mu);font-size:.85rem}
+.g8btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.g8why{font-size:.82rem;line-height:1.7;text-align:right}
+.g8score{text-align:center;color:#fbbf24}
+.g8legend{display:flex;flex-direction:column;gap:2px;font-size:.9rem;margin:6px 0}
+.g8legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-left:6px}
+.g8tag{display:inline-block;border:2px solid var(--bd);border-radius:10px;padding:1px 10px;margin:3px;color:var(--mu);font-size:.9rem}
+.g8tag.on{border-color:#10b981;color:#d1fae5;background:rgba(16,185,129,.18)}
+.g8props{font-size:.95rem}
+.g8pr.y{color:#d1fae5}.g8pr.n{color:#94a3b8}
+.dfn{background:#0f1a30;border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0;line-height:2}
+.h3a{color:#fbbf24;margin:16px 0 4px;font-size:1.1rem}
+.key{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-left:4px}
+
+.g8sg{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;direction:ltr;max-width:400px;margin:8px auto}
+.g8sc{font:inherit;font-size:.85rem;border:1px solid var(--bd);border-radius:8px;padding:4px 0;cursor:pointer;color:inherit}
+.g8sc:disabled{cursor:default}.g8sc:focus-visible{outline:3px solid #fbbf24;outline-offset:1px}
+
+/* ===== فصل ۱ نهم: ابزارهای تعاملی (shared/g9c1.js) ===== */
+.g9tbl{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;direction:ltr;max-width:400px;margin:10px auto}
+.g9c{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:8px;padding:3px 2px;min-height:30px;background:#0f1a30;border:1px solid var(--bd);font-size:.8rem;color:var(--mu)}
+.g9c.hd{background:transparent;border-color:transparent;font-weight:800;color:#c4b5fd}
+.g9c.on{background:#fbbf24;border-color:#fbbf24;color:#111827;font-weight:800}
+.g9list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.g9list .g9c{min-width:50px;font-size:.9rem}
+.g8w select,.g8w input[type=text]{max-width:100%}
+.g8w .g8chips .g8chip[dir=ltr]{unicode-bidi:isolate}
+.g8tag[dir=ltr]{unicode-bidi:isolate}
+@media(max-width:420px){.g9c{font-size:.7rem;padding:2px 0}.g8ctl>span{min-width:0}}
+
+/* کسر استاندارد و عبارت ریاضی چپ‌به‌راست (منتقل‌شده از صفحهٔ مستقل g8-c1) */
+.mth{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mf{direction:ltr;unicode-bidi:isolate}
+.frac{display:inline-grid;grid-template-columns:auto;grid-template-rows:1fr 1fr;vertical-align:middle;margin:0 .14em;line-height:1.25;font-size:.95em}
+.frac>.fn,.frac>.fd{display:block;padding:0 .24em;white-space:nowrap;text-align:center}
+.frac>.fn{align-self:end;border-bottom:.09em solid currentColor;padding-bottom:.05em}
+.frac>.fd{align-self:start;padding-top:.07em}
+.frac .frac{font-size:.9em}
+.mf.blk{display:block;text-align:center;margin:6px 0;max-width:100%;overflow-x:auto}

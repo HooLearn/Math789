@@ -1,0 +1,66 @@
+{
+  "name": "hoollearn-apps",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HoolLearn — پوسته‌های اندروید (Capacitor) و دسکتاپ (Electron)",
+  "author": {
+    "name": "Ali Reza Hooman",
+    "email": "hoomanquant@users.noreply.github.com"
+  },
+  "license": "UNLICENSED",
+  "main": "electron/main.js",
+  "scripts": {
+    "prepare:www": "node scripts/prepare-www.mjs",
+    "android:add": "cap add android",
+    "android:sync": "npm run prepare:www && cap sync android && npm run android:icons",
+    "android:open": "cap open android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "desktop:start": "npm run prepare:www && electron .",
+    "desktop:dist": "npm run prepare:www && electron-builder --publish never",
+    "android:icons": "capacitor-assets generate --android --assetPath assets --iconBackgroundColor \"#312e81\" --iconBackgroundColorDark \"#312e81\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "@capacitor/assets": "^3.0.5"
+  },
+  "build": {
+    "appId": "com.hoomanquant.hoollearn",
+    "productName": "HoolLearn",
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "files": [
+      "electron/**",
+      "www/**",
+      "package.json"
+    ],
+    "icon": "icons/icon-512.png",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.education"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Education",
+      "maintainer": "Ali Reza Hooman <hoomanquant@users.noreply.github.com>"
+    }
+  },
+  "homepage": "https://hoomanquant.github.io/riazi_789-online/"
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="50%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="96" ry="96" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="96" ry="96" fill="url(#shine)"/>
+  <text x="256" y="195" font-family="DejaVu Sans, Arial, sans-serif" font-size="150" font-weight="bold" fill="white" text-anchor="middle">∑</text>
+  <text x="155" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="72" font-weight="bold" fill="white" text-anchor="middle" opacity="0.95">π</text>
+  <text x="256" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="85" font-weight="bold" fill="white" text-anchor="middle">√</text>
+  <text x="360" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="72" font-weight="bold" fill="white" text-anchor="middle" opacity="0.95">∞</text>
+  <circle cx="400" cy="140" r="18" fill="#22d3ee" opacity="0.9"/>
+  <circle cx="110" cy="380" r="12" fill="#fbbf24" opacity="0.85"/>
+</svg>

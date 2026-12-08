@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://qwpmbprjdwrxwhwgdekt.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="../fonts/Vazirmatn-Subset.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Vazirmatn";font-style:normal;font-weight:300 800;font-display:swap;src:url("../fonts/Vazirmatn-Subset.woff2") format("woff2")}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فصل | ریاضی</title>
+<script>(function(){var c=new URLSearchParams(location.search).get('c')||'';if(/^g\d-c\d+$/.test(c))window.__cp=fetch('../content/'+c+'.json?v=20261127').then(function(r){return r.json()})})()</script>
+<link rel="stylesheet" href="../shared/style.css">
+
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-48.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ریاضی ۷۸۹">
+<meta name="theme-color" content="#0b1224">
+</head>
+<body>
+
+<!-- PWA Splash -->
+<div id="pwa-splash" style="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b1224;transition:opacity .45s ease,visibility .45s;">
+  <div style="width:100px;height:100px;border-radius:24px;background:linear-gradient(135deg,#4f46e5,#7c3aed 50%,#ec4899);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(99,102,241,.4);margin-bottom:18px;animation:splashPulse 1.6s ease-in-out infinite;">
+    <span style="font-size:2.8rem;font-weight:800;color:#fff;">∑</span>
+  </div>
+  <div style="font-family:Vazirmatn,Tahoma,sans-serif;font-size:1.2rem;font-weight:700;color:#f1f5f9;">ریاضی ۷۸۹</div>
+  <div style="margin-top:24px;width:36px;height:36px;border:3px solid rgba(99,102,241,.25);border-top-color:#818cf8;border-radius:50%;animation:splashSpin .75s linear infinite;"></div>
+</div>
+<style>
+@keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes splashSpin{to{transform:rotate(360deg)}}
+#pwa-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+</style>
+
+<div class="wrap">
+ <header><h1>…</h1><p></p></header>
+ <nav id="nav"></nav>
+ <p id="who" style="text-align:center;color:var(--mu);margin:0 0 10px"></p>
+ <section id="home" class="sec on">
+  <div class="card" id="rules"></div>
+  <div class="grid" id="tgrid"></div>
+  <div class="card" id="gameCard" style="margin-top:14px;text-align:center;display:none">
+   <h2>🎮 بازی فصل</h2>
+   <p id="gameDesc" style="color:var(--mu)"></p>
+   <button class="btn pri" id="gameBtn">شروع بازی</button>
+  </div>
+ </section>
+ <section id="learn" class="sec"><div id="lbody"></div></section>
+ <section id="quiz" class="sec"><div class="card" id="qbox"></div></section>
+ <section id="prog" class="sec"><div class="card" id="pf"></div><div class="card" id="pbody"></div><button class="btn" id="clr" style="margin:0 auto;display:block">پاک‌کردن تاریخچه</button></section>
+ <section id="about" class="sec"><div class="card" id="abody"></div></section>
+</div>
+<script>
+// نمایش بازی فقط برای فصل‌هایی که بازی اختصاصی دارند
+(function(){
+  const id = new URLSearchParams(location.search).get('c') || '';
+  const games = {
+    'g9-c2': {
+      desc: 'مهارتت را روی محور اعداد و اعداد گویا و گنگ محک بزن.',
+      href: '../content/game-real.html',
+      label: 'شروع بازی «نشانه بگیر»'
+    }
+    // g9-c3 و سایر فصل‌های هندسه فعلاً بازی اختصاصی ندارند
+  };
+  const g = games[id];
+  if (g) {
+    const card = document.getElementById('gameCard');
+    card.style.display = 'block';
+    document.getElementById('gameDesc').textContent = g.desc;
+    const btn = document.getElementById('gameBtn');
+    btn.textContent = g.label;
+    btn.onclick = () => location.href = g.href;
+  }
+})();
+</script>
+<script src="../shared/common.js"></script>
+<script>Riazi.init({chapter:new URLSearchParams(location.search).get("c")||""});</script>
+<script src="../shared/g8c1.js"></script>
+<script src="../shared/g8c3.js"></script>
+<script src="../shared/g8c2.js"></script>
+<script src="../shared/g9c1.js"></script>
+<script src="../shared/g9c3.js"></script>
+<script src="../shared/g7c4.js"></script>
+<script src="../shared/engine.js"></script>
+
+<script>
+(function(){
+  function hideSplash(){
+    var s=document.getElementById('pwa-splash');
+    if(s){s.classList.add('hide');setTimeout(function(){s.remove();},480);}
+  }
+  if(document.readyState!=='loading') hideSplash();
+  else document.addEventListener('DOMContentLoaded',hideSplash);
+  setTimeout(hideSplash,1200);
+  if('serviceWorker' in navigator){
+    var refreshing=false,hadCtl=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(refreshing||!hadCtl)return; refreshing=true; location.reload();
+    });
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(function(reg){
+        setInterval(function(){reg.update();},3600000);
+        reg.addEventListener('updatefound',function(){
+          var nw=reg.installing; if(!nw)return;
+          nw.addEventListener('statechange',function(){
+            if(nw.state==='installed' && navigator.serviceWorker.controller){
+              nw.postMessage({type:'SKIP_WAITING'});
+            }
+          });
+        });
+      }).catch(function(){});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

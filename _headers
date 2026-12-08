@@ -1,0 +1,58 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# Service Worker — هرگز توسط CDN کش نشود (برای آپدیت فوری)
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+  Content-Type: application/javascript; charset=utf-8
+  Service-Worker-Allowed: /
+
+/manifest.webmanifest
+  Cache-Control: no-cache, must-revalidate
+  Content-Type: application/manifest+json; charset=utf-8
+
+# آیکون‌ها و فونت‌ها — immutable (تغییر نام فایل = نسخه جدید)
+/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# هسته اپ — کوتاه‌مدت + revalidate (SW مسئول کش اصلی است)
+/shared/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/chapters.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+# محتوای آموزشی — متوسط
+/content/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# صفحات HTML — همیشه revalidate (Network-first در SW)
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/g7-c1/*
+  Cache-Control: public, max-age=0, must-revalidate
+/g7-c2/*
+  Cache-Control: public, max-age=0, must-revalidate
+/g8-c1/*
+  Cache-Control: public, max-age=0, must-revalidate
+/g8-c2/*
+  Cache-Control: public, max-age=0, must-revalidate
+/g9-c1/*
+  Cache-Control: public, max-age=0, must-revalidate
+/g9-c2/*
+  Cache-Control: public, max-age=0, must-revalidate
+/g9-c3/*
+  Cache-Control: public, max-age=0, must-revalidate
+/ch/*
+  Cache-Control: public, max-age=0, must-revalidate
+/teacher/*
+  Cache-Control: public, max-age=0, must-revalidate

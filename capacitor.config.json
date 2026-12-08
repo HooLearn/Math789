@@ -1,0 +1,9 @@
+{
+  "appId": "com.hoomanquant.hoollearn",
+  "appName": "HoolLearn",
+  "webDir": "www",
+  "backgroundColor": "#0b1224",
+  "android": {
+    "allowMixedContent": false
+  }
+}
